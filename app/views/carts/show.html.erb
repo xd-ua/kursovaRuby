@@ -1,0 +1,56 @@
+<div class="container my-5">
+  <h1 class="mb-4 fw-bold">Кошик покупок</h1>
+
+  <% if @cart_items.present? && @products.any? %>
+    <div class="table-responsive mb-4">
+      <table class="table align-middle">
+        <thead class="table-dark">
+          <tr>
+            <th>Товар</th>
+            <th>Ціна</th>
+            <th>Кількість</th>
+            <th>Сума</th>
+            <th>Дії</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% total_price = 0 %>
+          <% @products.each do |product| %>
+            <% quantity = @cart_items[product.id.to_s].to_i %>
+            <% subtotal = product.price * quantity %>
+            <% total_price += subtotal %>
+            <tr>
+              <td>
+                <div class="d-flex align-items-center">
+                  <% if product.respond_to?(:image_url) && product.image_url.present? %>
+                    <img src="<%= product.image_url %>" alt="" style="width: 50px; height: 50px; object-fit: cover;" class="rounded me-3">
+                  <% end %>
+                  <span><%= product.name %></span>
+                </div>
+              </td>
+              <td><%= product.price %> грн</td>
+              <td><strong><%= quantity %></strong> шт.</td>
+              <td class="fw-bold"><%= subtotal %> грн</td>
+              <td>
+                <%= button_to "Видалити", remove_from_cart_path(product), method: :delete, class: "btn btn-sm btn-outline-danger" %>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card shadow-sm p-4 bg-white">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3 class="fw-bold m-0">Загальна сума:</h3>
+        <h3 class="text-success fw-bold m-0"><%= total_price %> грн</h3>
+      </div>
+      <button class="btn btn-success btn-lg w-100" onclick="alert('Замовлення успішно оформлено! Дякуємо за покупку.');">Оформити замовлення</button>
+    </div>
+  <% else %>
+    <div class="text-center py-5">
+      <p class="text-muted fs-5">Ваш кошик наразі порожній.</p>
+      <a href="/" class="btn btn-primary mt-3">Повернутися до каталогу</a>
+    </div>
+  <% end %>
+</div>

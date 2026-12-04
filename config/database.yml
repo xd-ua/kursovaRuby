@@ -1,0 +1,21 @@
+default: &default
+  adapter: postgresql
+  encoding: unicode
+  pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+  username: vitalyy
+  password: password
+  host: localhost
+
+development:
+  <<: *default
+  database: laba6_development
+
+test:
+  <<: *default
+  database: laba6_test
+
+production:
+  <<: *default
+  database: laba6_production
+  username: laba6
+  password: <%= ENV["LABA6_DATABASE_PASSWORD"] %>
