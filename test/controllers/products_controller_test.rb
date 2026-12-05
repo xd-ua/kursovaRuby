@@ -27,4 +27,19 @@ class ProductsControllerTest < ActionDispatch::IntegrationTest
     assert_response :success
     assert_match "3 шт.", response.body
   end
+
+    test "пошук за назвою" do
+    get products_url(q: "штукатурка")
+    assert_response :success
+    assert_match products(:plaster).name, response.body
+    assert_no_match products(:glue).name, response.body
+  end
+
+  test "сортування за ціною від дорогих" do
+    get products_url(sort: "price_desc")
+    assert_response :success
+    assert_operator response.body.index(products(:glue).name), :<,
+                    response.body.index(products(:plaster).name)
+  end
+  
 end

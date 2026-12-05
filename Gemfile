@@ -19,6 +19,10 @@ gem "stimulus-rails"
 # Build JSON APIs with ease [https://github.com/rails/jbuilder]
 gem "jbuilder"
 
+# Українська локаль
+gem "rails-i18n"
+gem "devise-i18n"
+
 # ДОДАНО: Необхідно для Devise та безпечного збереження паролів
 gem "bcrypt", "~> 3.1.7"
 

@@ -10,23 +10,43 @@
     </div>
   </div>
 
-  <div class="col-md-9">
-    <h1 class="mb-4">Каталог товарів</h1>
+<div class="col-md-9">
+  <h1 class="mb-4">Каталог товарів</h1>
 
-    <% if @products.any? %>
-      <div class="row g-4">
-        <% @products.each do |product| %>
-          <div class="col-sm-6 col-lg-4">
-            <%= render "products/card", product: product %>
-          </div>
-        <% end %>
-      </div>
-    <% else %>
-      <div class="alert alert-info">У цій категорії поки немає товарів.</div>
-    <% end %>
-
-    <div class="mt-4 d-flex justify-content-center">
-      <%= paginate @products if @products.respond_to?(:current_page) %>
+  <%= form_with url: products_path, method: :get, class: "row g-2 mb-4" do %>
+    <%= hidden_field_tag :category_id, params[:category_id] if params[:category_id].present? %>
+    <div class="col-md-6">
+      <%= search_field_tag :q, params[:q], placeholder: "Пошук за назвою або описом", class: "form-control" %>
     </div>
+    <div class="col-md-4">
+      <%= select_tag :sort,
+            options_for_select([
+              ["За замовчуванням", ""],
+              ["Ціна: від дешевих", "price_asc"],
+              ["Ціна: від дорогих", "price_desc"],
+              ["За назвою (А–Я)", "name"],
+              ["Спочатку нові", "newest"]
+            ], params[:sort]),
+            class: "form-select" %>
+    </div>
+    <div class="col-md-2 d-grid">
+      <%= submit_tag "Знайти", name: nil, class: "btn btn-primary" %>
+    </div>
+  <% end %>
+
+  <% if @products.present? %>
+    <div class="row">
+      <% @products.each do |product| %>
+        <div class="col-md-4 mb-4">
+          <%= render "products/card", product: product %>
+        </div>
+      <% end %>
+    </div>
+  <% else %>
+    <div class="alert alert-info">Нічого не знайдено. Спробуйте змінити запит.</div>
+  <% end %>
+
+  <div class="mt-4 d-flex justify-content-center">
+    <%= paginate @products if @products.respond_to?(:current_page) %>
   </div>
 </div>

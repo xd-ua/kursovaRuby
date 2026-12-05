@@ -1,0 +1,33 @@
+uk:
+  activerecord:
+    models:
+      order: Замовлення
+      product: Товар
+      review: Відгук
+      contact_message: Повідомлення
+      user: Користувач
+    attributes:
+      order:
+        customer_name: "Ім'я одержувача"
+        phone: Телефон
+        address: Адреса
+        delivery_method: Спосіб доставки
+        payment_method: Спосіб оплати
+      contact_message:
+        name: "Ім'я"
+        email: Email
+        body: Повідомлення
+      review:
+        rating: Оцінка
+        body: Коментар
+      product:
+        name: Назва
+        description: Опис
+        price: Ціна
+        weight: Вага
+        consumption: Витрата
+      user:
+        email: Email
+        password: Пароль
+        password_confirmation: Підтвердження пароля
+        current_password: Поточний пароль
