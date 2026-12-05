@@ -1,45 +1,46 @@
-<div class="container my-5">
-  <h2 class="mb-4">Інженерний калькулятор будівельних сумішей</h2>
+<% content_for :title, "Калькулятор витрат" %>
+<h1 class="mb-4">Калькулятор витрат будівельних сумішей</h1>
 
-  <div class="row">
-    <div class="col-md-6">
-      <%= form_with url: calculator_products_path, method: :get, local: true, class: "card p-4 shadow-sm" do |f| %>
-        <div class="mb-3">
-          <%= f.label :product_id, "Оберіть суміш:", class: "form-label" %>
-          <%= f.collection_select :product_id, @products, :id, :name, { selected: params[:product_id] }, { class: "form-select" } %>
-        </div>
+<div class="row g-4">
+  <div class="col-md-6">
+    <%= form_with url: calculator_products_path, method: :get, local: true, class: "card card-body shadow-sm" do |f| %>
+      <div class="mb-3">
+        <%= f.label :product_id, "Оберіть суміш", class: "form-label" %>
+        <%= f.collection_select :product_id, @products, :id, :name, { selected: params[:product_id] }, { class: "form-select" } %>
+      </div>
 
-        <div class="mb-3">
-          <%= f.label :area, "Площа приміщення (м²):", class: "form-label" %>
-          <%= f.number_field :area, step: "0.1", value: params[:area], class: "form-control", required: true %>
-        </div>
+      <div class="mb-3">
+        <%= f.label :area, "Площа приміщення (м²)", class: "form-label" %>
+        <%= f.number_field :area, step: "0.1", min: "0.1", value: params[:area], class: "form-control", required: true %>
+      </div>
 
-        <div class="mb-3">
-          <%= f.label :layer_thickness, "Бажана товщина шару (мм):", class: "form-label" %>
-          <%= f.number_field :layer_thickness, step: "1", value: params[:layer_thickness], class: "form-control", required: true %>
-        </div>
+      <div class="mb-3">
+        <%= f.label :layer_thickness, "Бажана товщина шару (мм)", class: "form-label" %>
+        <%= f.number_field :layer_thickness, step: "1", min: "1", value: params[:layer_thickness], class: "form-control", required: true %>
+      </div>
 
-        <%= f.submit "Розрахувати матеріали", class: "btn btn-primary w-100" %>
-      <% end %>
-    </div>
+      <%= f.submit "Розрахувати матеріали", class: "btn btn-primary w-100" %>
+    <% end %>
+  </div>
 
-    <div class="col-md-6">
-      <% if @selected_product %>
-        <div class="card p-4 shadow-sm bg-light">
-          <h4>Результати розрахунку: «<%= @selected_product.name %>»</h4>
-          <hr>
-          <p><strong>Необхідна кількість мішків:</strong> <span class="text-success fs-4"><%= @bags_needed %> шт.</span> (по <%= @selected_product.weight %> кг)</p>
-          <p><strong>Загальна вага вантажу:</strong> <%= @total_weight %> кг</p>
-          <p><strong>Орієнтовна вартість:</strong> <%= number_to_currency(@total_cost, unit: "грн", format: "%n %u") %></p>
+  <div class="col-md-6">
+    <% if @selected_product %>
+      <div class="card card-body shadow-sm border-success">
+        <h2 class="h5">Результат: «<%= @selected_product.name %>»</h2>
+        <hr>
+        <p class="mb-2"><strong>Необхідна кількість мішків:</strong>
+          <span class="text-success fs-4 ms-1"><%= @bags_needed %> шт.</span>
+          <span class="text-muted small">(по <%= @selected_product.weight %> кг)</span></p>
+        <p class="mb-2"><strong>Загальна вага:</strong> <%= number_with_precision(@total_weight, precision: 1, strip_insignificant_zeros: true) %> кг</p>
+        <p class="mb-0"><strong>Орієнтовна вартість:</strong> <span class="price"><%= money(@total_cost) %></span></p>
 
-          <%= form_with url: add_to_cart_path(@selected_product), method: :post, local: true do %>
-            <%= hidden_field_tag :quantity, @bags_needed %>
-            <%= submit_tag "Додати розрахований об'єм до кошика", class: "btn btn-success mt-3" %>
-          <% end %>
-        </div>
-      <% else %>
-        <div class="alert alert-info">Введіть параметри приміщення зліва, щоб отримати точний розрахунок кількості матеріалів. Округлення завжди виконується у більшу сторону.</div>
-      <% end %>
-    </div>
+        <%= form_with url: add_to_cart_path(@selected_product), method: :post, local: true do %>
+          <%= hidden_field_tag :quantity, @bags_needed %>
+          <%= submit_tag "Додати розраховану кількість до кошика", class: "btn btn-success mt-3" %>
+        <% end %>
+      </div>
+    <% else %>
+      <div class="alert alert-info mb-0">Введіть параметри приміщення, щоб отримати розрахунок кількості матеріалу. Округлення завжди виконується у більшу сторону.</div>
+    <% end %>
   </div>
 </div>

@@ -1,24 +1,53 @@
-# README
+# Інтернет-магазин будівельних сумішей
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+Курсова робота з дисципліни «Візуальні сервісно-орієнтовані рішення та фреймворки для їх реалізації». Фреймворк: Ruby on Rails.
 
-Things you may want to cover:
+## Функціонал
 
-* Ruby version
+| Вимога | Реалізація |
+|   ---  |    ---     |
+| Реєстрація | Devise: реєстрація, вхід, відновлення пароля, профіль |
+| Наповнення товару | Адмін-панель `/admin`: CRUD товарів і категорій |
+| Кошик | Гостьовий і користувацький кошик, злиття після входу |
+| Відгуки користувачів | Оцінка 1–5 і коментар, один відгук на товар |
+| Зворотний зв'язок | Форма контактів, перегляд повідомлень в адмінці |
+| Вибір доставки | Нова Пошта, кур'єр, самовивіз |
+| Оплата товару | Готівка або картка (імітація оплати) |
 
-* System dependencies
+Додатково: каталог із пошуком, фільтром за категорією, сортуванням і пагінацією; калькулятор витрат суміші за площею й товщиною шару.
 
-* Configuration
+## Стек
 
-* Database creation
+Ruby 3.4, Rails 8.1, PostgreSQL, Devise, Kaminari, Bootstrap 5 (CDN), Hotwire (Turbo, Stimulus), Minitest, GitHub Actions.
 
-* Database initialization
+## Запуск
 
-* How to run the test suite
+```bash
+bundle install
+bin/rails db:create db:migrate db:seed
+bin/rails server
+```
 
-* Services (job queues, cache servers, search engines, etc.)
+Сайт: http://localhost:3000
 
-* Deployment instructions
+Тестові акаунти (після `db:seed`):
 
-* ...
+- адмін: `admin@example.com` / `password`
+- користувач: `user@example.com` / `password`
+
+Змінні середовища для бази (за потреби): `DB_HOST`, `DB_USERNAME`, `DB_PASSWORD`.
+
+## Тести
+
+```bash
+bin/rails db:test:prepare
+bin/rails test
+bin/rubocop
+```
+
+## Структура
+
+- `app/models`: Product, Category, Cart, CartItem, Order, OrderItem, Review, ContactMessage, User
+- `app/controllers`: каталог, кошик, замовлення, відгуки, контакти; `admin/` для адміністратора
+- `app/views`: шаблони ERB, `devise/` для форм авторизації
+- `test/`: модельні та інтеграційні тести

@@ -3,22 +3,20 @@ Rails.application.routes.draw do
 
   root "home#index"
 
-  resources :products, only: [:index, :show] do
+  resources :products, only: [ :index, :show ] do
     collection do
       get :calculator
     end
-    resources :reviews, only: [:create]
+    resources :reviews, only: [ :create ]
   end
 
-  resources :categories, only: [:show]
-
-  resource :cart, only: [:show] do
+  resource :cart, only: [ :show ] do
     post "add/:id", to: "carts#add", as: "add_to"
     patch "update/:id", to: "carts#update", as: "update_item"
     delete "remove/:id", to: "carts#remove", as: "remove_from"
   end
 
-  resources :orders, only: [:index, :show, :new, :create] do
+  resources :orders, only: [ :index, :show, :new, :create ] do
     member do
       post :pay   # імітація оплати
     end
@@ -33,8 +31,8 @@ Rails.application.routes.draw do
     root to: "products#index"
     resources :products
     resources :categories
-    resources :orders, only: [:index, :show, :update]
-    resources :contact_messages, only: [:index, :update]
+    resources :orders, only: [ :index, :show, :update ]
+    resources :contact_messages, only: [ :index, :update ]
   end
 
   # Health check

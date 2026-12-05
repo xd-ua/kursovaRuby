@@ -1,0 +1,31 @@
+<% content_for :title, "Вхід" %>
+<div class="auth-card">
+  <div class="card shadow-sm">
+    <div class="card-body p-4">
+      <h1 class="h3 mb-4 text-center">Вхід</h1>
+
+      <%= form_for(resource, as: resource_name, url: session_path(resource_name)) do |f| %>
+        <div class="mb-3">
+          <%= f.label :email, "Email", class: "form-label" %>
+          <%= f.email_field :email, autofocus: true, autocomplete: "email", class: "form-control", required: true %>
+        </div>
+
+        <div class="mb-3">
+          <%= f.label :password, "Пароль", class: "form-label" %>
+          <%= f.password_field :password, autocomplete: "current-password", class: "form-control", required: true %>
+        </div>
+
+        <% if devise_mapping.rememberable? %>
+          <div class="form-check mb-3">
+            <%= f.check_box :remember_me, class: "form-check-input" %>
+            <%= f.label :remember_me, "Запам'ятати мене", class: "form-check-label" %>
+          </div>
+        <% end %>
+
+        <%= f.submit "Увійти", class: "btn btn-primary w-100" %>
+      <% end %>
+
+      <%= render "devise/shared/links" %>
+    </div>
+  </div>
+</div>

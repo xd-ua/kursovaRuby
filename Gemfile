@@ -19,14 +19,16 @@ gem "stimulus-rails"
 # Build JSON APIs with ease [https://github.com/rails/jbuilder]
 gem "jbuilder"
 
+# Українська локаль
+gem "rails-i18n"
+gem "devise-i18n"
+
 # ДОДАНО: Необхідно для Devise та безпечного збереження паролів
 gem "bcrypt", "~> 3.1.7"
 
 # ДОДАНО згідно з SRS (Варіант 5): Автентифікація, пагінація та Bootstrap[cite: 2]
 gem "devise"
 gem "kaminari"
-gem "bootstrap", "~> 5.3"
-gem "dartsass-rails"
 
 # Windows does not include zoneinfo files, so bundle the tzinfo-data gem
 gem "tzinfo-data", platforms: %i[ windows jruby ]
@@ -46,7 +48,7 @@ gem "kamal", require: false
 gem "thruster", require: false
 
 # Use Active Storage variants [https://guides.rubyonrails.org/active_storage_overview.html#transforming-images]
-gem "image_processing", "~> 1.2"
+gem "image_processing", ">= 2.0.3"
 
 group :development, :test do
   # See https://guides.rubyonrails.org/debugging_rails_applications.html#debugging-with-the-debug-gem

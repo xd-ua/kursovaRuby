@@ -1,17 +1,15 @@
-# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+plaster:
+  name: Цементна штукатурка
+  description: Для внутрішніх і зовнішніх робіт
+  price: 150
+  weight: 25
+  consumption: 1.5
+  category: plasters
 
-one:
-  name: MyString
-  description: MyText
-  price: 9.99
-  weight: 9.99
-  consumption: 9.99
-  category: one
-
-two:
-  name: MyString
-  description: MyText
-  price: 9.99
-  weight: 9.99
-  consumption: 9.99
-  category: two
+glue:
+  name: Клей для плитки
+  description: Для облицювання плиткою
+  price: 280
+  weight: 25
+  consumption: 1.3
+  category: glues

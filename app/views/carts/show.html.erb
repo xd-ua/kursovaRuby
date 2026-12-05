@@ -1,41 +1,44 @@
-<div class="row">
-  <div class="col-lg-8">
-    <h1 class="mb-4">Кошик</h1>
+<% content_for :title, "Кошик" %>
+<h1 class="mb-4">Кошик</h1>
 
+<div class="row g-4">
+  <div class="col-lg-8">
     <% if @cart_items.any? %>
-      <div class="table-responsive">
-        <table class="table table-hover align-middle">
-          <thead class="table-light">
-            <tr>
-              <th>Товар</th>
-              <th>Ціна</th>
-              <th>Кількість</th>
-              <th>Сума</th>
-              <th></th>
-            </tr>
-          </thead>
-          <tbody>
-            <% @cart_items.each do |item| %>
+      <div class="card shadow-sm">
+        <div class="table-responsive">
+          <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
               <tr>
-                <td>
-                  <strong><%= item.product.name %></strong><br>
-                  <small class="text-muted"><%= item.product.weight %> кг / мішок</small>
-                </td>
-                <td><%= number_to_currency(item.product.price, unit: "грн", format: "%n %u") %></td>
-                <td style="width: 140px;">
-                  <%= form_with url: update_item_cart_path(item.product_id), method: :patch, local: true, class: "d-flex gap-1" do %>
-                    <%= number_field_tag :quantity, item.quantity, min: 1, class: "form-control form-control-sm", style: "width:70px" %>
-                    <%= submit_tag "OK", class: "btn btn-sm btn-outline-secondary" %>
-                  <% end %>
-                </td>
-                <td><%= number_to_currency(item.total_price, unit: "грн", format: "%n %u") %></td>
-                <td>
-                  <%= button_to "✕", remove_from_cart_path(item.product_id), method: :delete, class: "btn btn-sm btn-outline-danger", data: { turbo_confirm: "Видалити товар?" } %>
-                </td>
+                <th>Товар</th>
+                <th>Ціна</th>
+                <th>Кількість</th>
+                <th>Сума</th>
+                <th></th>
               </tr>
-            <% end %>
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              <% @cart_items.each do |item| %>
+                <tr>
+                  <td>
+                    <%= link_to item.product.name, product_path(item.product), class: "fw-semibold text-decoration-none" %><br>
+                    <small class="text-muted"><%= item.product.weight %> кг / мішок</small>
+                  </td>
+                  <td class="text-nowrap"><%= money(item.product.price) %></td>
+                  <td style="min-width: 140px;">
+                    <%= form_with url: update_item_cart_path(item.product_id), method: :patch, local: true, class: "d-flex gap-1" do %>
+                      <%= number_field_tag :quantity, item.quantity, min: 1, class: "form-control form-control-sm", style: "width:70px" %>
+                      <%= submit_tag "OK", class: "btn btn-sm btn-outline-secondary" %>
+                    <% end %>
+                  </td>
+                  <td class="text-nowrap fw-semibold"><%= money(item.total_price) %></td>
+                  <td>
+                    <%= button_to "✕", remove_from_cart_path(item.product_id), method: :delete, class: "btn btn-sm btn-outline-danger", form: { data: { turbo_confirm: "Видалити товар?" } }, "aria-label": "Видалити" %>
+                  </td>
+                </tr>
+              <% end %>
+            </tbody>
+          </table>
+        </div>
       </div>
     <% else %>
       <div class="alert alert-info">Кошик порожній. <%= link_to "Перейти до каталогу", products_path %></div>
@@ -45,10 +48,10 @@
   <div class="col-lg-4">
     <div class="card shadow-sm">
       <div class="card-body">
-        <h5 class="card-title">Підсумок</h5>
+        <h2 class="h5 card-title">Підсумок</h2>
         <p class="mb-1">Товарів: <strong><%= @cart.items_count %></strong></p>
-        <p class="mb-1">Загальна вага: <strong><%= number_with_precision(@cart.total_weight, precision: 1) %> кг</strong></p>
-        <h4 class="mt-3"><%= number_to_currency(@cart.total_price, unit: "грн", format: "%n %u") %></h4>
+        <p class="mb-1">Загальна вага: <strong><%= number_with_precision(@cart.total_weight, precision: 1, strip_insignificant_zeros: true) %> кг</strong></p>
+        <p class="h4 mt-3 mb-0"><%= money(@cart.total_price) %></p>
 
         <% if @cart_items.any? %>
           <% if user_signed_in? %>

@@ -1,8 +1,6 @@
 <div class="d-flex justify-content-between align-items-center mb-4">
   <h1>Замовлення №<%= @order.id %></h1>
-  <span class="badge bg-<%= @order.paid? ? 'success' : 'warning' %> fs-6">
-    <%= @order.paid? ? "Оплачено" : "Очікує оплати" %>
-  </span>
+  <span class="fs-6"><%= payment_status_badge(@order.payment_status) %></span>
 </div>
 
 <div class="row">
@@ -10,7 +8,7 @@
     <div class="card mb-3">
       <div class="card-header">Дані замовлення</div>
       <div class="card-body">
-        <p><strong>Статус:</strong> <%= @order.status %></p>
+        <p><strong>Статус:</strong> <%= order_status_badge(@order.status) %></p>
         <p><strong>Отримувач:</strong> <%= @order.customer_name %></p>
         <p><strong>Телефон:</strong> <%= @order.phone %></p>
         <p><strong>Адреса:</strong> <%= @order.address %></p>
@@ -31,13 +29,13 @@
         <% @order.order_items.includes(:product).each do |item| %>
           <li class="list-group-item d-flex justify-content-between">
             <span><%= item.product.name %> × <%= item.quantity %></span>
-            <span><%= number_to_currency(item.total_price, unit: "грн", format: "%n %u") %></span>
+            <span><%= money(item.total_price) %></span>
           </li>
         <% end %>
       </ul>
       <div class="card-body">
         <p>Вага: <strong><%= number_with_precision(@order.total_weight, precision: 1) %> кг</strong></p>
-        <h4>Разом: <%= number_to_currency(@order.total_price, unit: "грн", format: "%n %u") %></h4>
+        <h4>Разом: <%= money(@order.total_price) %></h4>
 
         <% unless @order.paid? %>
           <%= button_to "Оплатити зараз (імітація)", pay_order_path(@order), method: :post, class: "btn btn-success btn-lg w-100 mt-2", data: { turbo_confirm: "Підтвердити оплату?" } %>

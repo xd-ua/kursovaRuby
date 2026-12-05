@@ -1,17 +1,11 @@
-# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
-
-one:
-  user: one
-  total_price: 9.99
-  total_weight: 9.99
-  status: MyString
-  address: MyString
-  phone: MyString
-
-two:
-  user: two
-  total_price: 9.99
-  total_weight: 9.99
-  status: MyString
-  address: MyString
-  phone: MyString
+first_order:
+  user: buyer
+  customer_name: Іван
+  total_price: 300
+  total_weight: 50
+  status: new
+  payment_status: pending
+  delivery_method: nova_poshta
+  payment_method: cash
+  address: Київ, відділення НП №1
+  phone: "+380501112233"

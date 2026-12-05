@@ -1,9 +1,22 @@
 class ProductsController < ApplicationController
+  SORTS = {
+    "price_asc"  => { price: :asc },
+    "price_desc" => { price: :desc },
+    "name"       => { name: :asc },
+    "newest"     => { created_at: :desc }
+  }.freeze
+
   def index
+    @categories = Category.all
     @products = Product.includes(:category, :reviews)
     @products = @products.where(category_id: params[:category_id]) if params[:category_id].present?
-    @products = @products.page(params[:page]).per(9)
-    @categories = Category.all
+
+    if params[:q].present?
+      pattern = "%#{Product.sanitize_sql_like(params[:q].strip)}%"
+      @products = @products.where("products.name ILIKE :q OR products.description ILIKE :q", q: pattern)
+    end
+
+    @products = @products.order(SORTS.fetch(params[:sort], { id: :asc })).page(params[:page]).per(9)
   end
 
   def show
