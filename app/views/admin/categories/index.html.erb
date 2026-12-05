@@ -1,0 +1,21 @@
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h1>Категорії</h1>
+  <%= link_to "Додати", new_admin_category_path, class: "btn btn-primary" %>
+</div>
+<%= link_to "← Товари", admin_products_path, class: "btn btn-sm btn-outline-secondary mb-3" %>
+
+<table class="table">
+  <thead><tr><th>Назва</th><th>Опис</th><th></th></tr></thead>
+  <tbody>
+    <% @categories.each do |cat| %>
+      <tr>
+        <td><%= cat.name %></td>
+        <td><%= truncate(cat.description.to_s, length: 60) %></td>
+        <td>
+          <%= link_to "Редагувати", edit_admin_category_path(cat), class: "btn btn-sm btn-outline-primary" %>
+          <%= button_to "Видалити", admin_category_path(cat), method: :delete, class: "btn btn-sm btn-outline-danger", data: { turbo_confirm: "Видалити?" } %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

@@ -1,0 +1,45 @@
+<div class="row justify-content-center">
+  <div class="col-md-8 col-lg-6">
+    <h1 class="mb-4">Зворотний зв'язок</h1>
+    <p class="text-muted">Маєте питання щодо товарів чи замовлення? Напишіть нам.</p>
+
+    <%= form_with model: @contact_message, url: contact_path, local: true, class: "card card-body shadow-sm" do |f| %>
+      <% if @contact_message.errors.any? %>
+        <div class="alert alert-danger">
+          <ul class="mb-0">
+            <% @contact_message.errors.full_messages.each do |msg| %>
+              <li><%= msg %></li>
+            <% end %>
+          </ul>
+        </div>
+      <% end %>
+
+      <div class="mb-3">
+        <%= f.label :name, "Ваше ім'я", class: "form-label" %>
+        <%= f.text_field :name, class: "form-control", required: true %>
+      </div>
+
+      <div class="mb-3">
+        <%= f.label :email, "Email", class: "form-label" %>
+        <%= f.email_field :email, class: "form-control", required: true %>
+      </div>
+
+      <div class="mb-3">
+        <%= f.label :phone, "Телефон", class: "form-label" %>
+        <%= f.telephone_field :phone, class: "form-control" %>
+      </div>
+
+      <div class="mb-3">
+        <%= f.label :subject, "Тема", class: "form-label" %>
+        <%= f.text_field :subject, class: "form-control" %>
+      </div>
+
+      <div class="mb-3">
+        <%= f.label :body, "Повідомлення", class: "form-label" %>
+        <%= f.text_area :body, class: "form-control", rows: 5, required: true %>
+      </div>
+
+      <%= f.submit "Надіслати", class: "btn btn-primary" %>
+    <% end %>
+  </div>
+</div>

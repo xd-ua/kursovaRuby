@@ -1,0 +1,39 @@
+<h1>Замовлення №<%= @order.id %></h1>
+<%= link_to "← Список", admin_orders_path, class: "btn btn-sm btn-outline-secondary mb-3" %>
+
+<div class="card mb-3">
+  <div class="card-body">
+    <p><strong>Користувач:</strong> <%= @order.user.email %></p>
+    <p><strong>Отримувач:</strong> <%= @order.customer_name %>, <%= @order.phone %></p>
+    <p><strong>Адреса:</strong> <%= @order.address %></p>
+    <p><strong>Доставка:</strong> <%= @order.delivery_method_name %></p>
+    <p><strong>Оплата:</strong> <%= @order.payment_method_name %> (<%= @order.payment_status %>)</p>
+    <p><strong>Сума:</strong> <%= number_to_currency(@order.total_price, unit: "грн", format: "%n %u") %></p>
+  </div>
+</div>
+
+<%= form_with model: [:admin, @order], method: :patch, local: true, class: "card card-body mb-3" do |f| %>
+  <div class="row">
+    <div class="col-md-4 mb-2">
+      <%= f.label :status, "Статус замовлення" %>
+      <%= f.select :status, Order::STATUSES, {}, class: "form-select" %>
+    </div>
+    <div class="col-md-4 mb-2">
+      <%= f.label :payment_status, "Статус оплати" %>
+      <%= f.select :payment_status, Order::PAYMENT_STATUSES, {}, class: "form-select" %>
+    </div>
+    <div class="col-md-4 d-flex align-items-end mb-2">
+      <%= f.submit "Оновити", class: "btn btn-primary" %>
+    </div>
+  </div>
+<% end %>
+
+<h5>Товари</h5>
+<ul class="list-group">
+  <% @order.order_items.includes(:product).each do |item| %>
+    <li class="list-group-item d-flex justify-content-between">
+      <span><%= item.product.name %> × <%= item.quantity %></span>
+      <span><%= number_to_currency(item.total_price, unit: "грн", format: "%n %u") %></span>
+    </li>
+  <% end %>
+</ul>

@@ -1,0 +1,36 @@
+<h1 class="mb-4">Мої замовлення</h1>
+
+<% if @orders.any? %>
+  <div class="table-responsive">
+    <table class="table table-hover">
+      <thead class="table-light">
+        <tr>
+          <th>№</th>
+          <th>Дата</th>
+          <th>Сума</th>
+          <th>Статус</th>
+          <th>Оплата</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @orders.each do |order| %>
+          <tr>
+            <td>#<%= order.id %></td>
+            <td><%= l order.created_at, format: :short %></td>
+            <td><%= number_to_currency(order.total_price, unit: "грн", format: "%n %u") %></td>
+            <td><%= order.status %></td>
+            <td>
+              <span class="badge bg-<%= order.paid? ? 'success' : 'warning' %>">
+                <%= order.paid? ? "Оплачено" : "Очікує" %>
+              </span>
+            </td>
+            <td><%= link_to "Деталі", order_path(order), class: "btn btn-sm btn-outline-primary" %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+<% else %>
+  <div class="alert alert-info">У вас ще немає замовлень. <%= link_to "Перейти до каталогу", products_path %></div>
+<% end %>

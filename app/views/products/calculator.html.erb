@@ -1,5 +1,5 @@
 <div class="container my-5">
-  <h2 class="mb-4">⚡ Інженерний калькулятор будівельних сумішей</h2>
+  <h2 class="mb-4">Інженерний калькулятор будівельних сумішей</h2>
 
   <div class="row">
     <div class="col-md-6">
@@ -26,16 +26,19 @@
     <div class="col-md-6">
       <% if @selected_product %>
         <div class="card p-4 shadow-sm bg-light">
-          <h4>Результати розрахунку: обрано «<%= @selected_product.name %>»</h4>
+          <h4>Результати розрахунку: «<%= @selected_product.name %>»</h4>
           <hr>
           <p><strong>Необхідна кількість мішків:</strong> <span class="text-success fs-4"><%= @bags_needed %> шт.</span> (по <%= @selected_product.weight %> кг)</p>
           <p><strong>Загальна вага вантажу:</strong> <%= @total_weight %> кг</p>
-          <p><strong>Орієнтовна вартість:</strong> <%= @total_cost %> грн</p>
+          <p><strong>Орієнтовна вартість:</strong> <%= number_to_currency(@total_cost, unit: "грн", format: "%n %u") %></p>
 
-          <%= button_to "Додати розрахований об'єм до кошика", cart_add_item_path(product_id: @selected_product.id, quantity: @bags_needed), method: :post, class: "btn btn-success mt-3" %>
+          <%= form_with url: add_to_cart_path(@selected_product), method: :post, local: true do %>
+            <%= hidden_field_tag :quantity, @bags_needed %>
+            <%= submit_tag "Додати розрахований об'єм до кошика", class: "btn btn-success mt-3" %>
+          <% end %>
         </div>
       <% else %>
-        <div class="alert alert-info">Введіть параметри приміщення зліва, щоб отримати точний розрахунок кількості матеріалів. Округлення завжди виконується у більшу сторону для надійності ремонту[cite: 2].</div>
+        <div class="alert alert-info">Введіть параметри приміщення зліва, щоб отримати точний розрахунок кількості матеріалів. Округлення завжди виконується у більшу сторону.</div>
       <% end %>
     </div>
   </div>
