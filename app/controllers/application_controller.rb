@@ -2,15 +2,31 @@ class ApplicationController < ActionController::Base
   allow_browser versions: :modern
 
   before_action :configure_permitted_parameters, if: :devise_controller?
+  before_action :merge_guest_cart
 
   helper_method :current_cart, :cart_items_count
 
   protected
 
   def configure_permitted_parameters
-    devise_parameter_sanitizer.permit(:sign_up, keys: [:email])
-    devise_parameter_sanitizer.permit(:account_update, keys: [:email])
+    devise_parameter_sanitizer.permit(:sign_up, keys: [ :email ])
+    devise_parameter_sanitizer.permit(:account_update, keys: [ :email ])
   end
+
+  # Після входу переносимо товари з гостьового кошика в кошик користувача
+  def merge_guest_cart
+    return unless user_signed_in? && session[:cart_id]
+
+    guest_cart = Cart.find_by(id: session.delete(:cart_id))
+    return if guest_cart.nil? || guest_cart.user_id.present?
+
+    user_cart = current_user.cart || current_user.create_cart!
+    guest_cart.cart_items.includes(:product).each do |item|
+      user_cart.add_product(item.product, item.quantity)
+    end
+    guest_cart.destroy
+  end
+
 
   # Гібридний кошик: БД для залогінених, session для гостей
   def current_cart

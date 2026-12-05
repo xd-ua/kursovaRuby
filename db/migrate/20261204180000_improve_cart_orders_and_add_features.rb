@@ -21,7 +21,7 @@ class ImproveCartOrdersAndAddFeatures < ActiveRecord::Migration[8.1]
       t.text :body
       t.timestamps
     end
-    add_index :reviews, [:user_id, :product_id], unique: true
+    add_index :reviews, [ :user_id, :product_id ], unique: true
 
     # Зворотний зв'язок
     create_table :contact_messages do |t|

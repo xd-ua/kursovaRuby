@@ -1,23 +1,22 @@
-<div class="p-5 mb-4 bg-light rounded-3">
-  <div class="container-fluid py-3">
-    <h1 class="display-5 fw-bold">Інтернет-магазин будівельних сумішей</h1>
-    <p class="col-md-8 fs-5">Якісні штукатурки, клеї, стяжки та інші суміші з доставкою. Розрахуйте витрати за допомогою калькулятора.</p>
-    <%= link_to "Перейти до каталогу", products_path, class: "btn btn-primary btn-lg" %>
-    <%= link_to "Калькулятор витрат", calculator_products_path, class: "btn btn-outline-secondary btn-lg ms-2" %>
+<% content_for :title, "Головна" %>
+<section class="hero p-4 p-md-5 mb-5">
+  <div class="col-lg-8">
+    <h1 class="display-5 fw-bold mb-3">Інтернет-магазин будівельних сумішей</h1>
+    <p class="lead mb-4">Якісні штукатурки, клеї, стяжки та наливні підлоги з доставкою. Розрахуйте потрібну кількість матеріалу за допомогою калькулятора витрат.</p>
+    <%= link_to "Перейти до каталогу", products_path, class: "btn btn-warning btn-lg me-2 mb-2" %>
+    <%= link_to "Калькулятор витрат", calculator_products_path, class: "btn btn-outline-light btn-lg mb-2" %>
   </div>
+</section>
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h2 class="h4 mb-0">Популярні товари</h2>
+  <%= link_to "Усі товари →", products_path, class: "text-decoration-none" %>
 </div>
 
-<h3 class="mb-3">Популярні товари</h3>
-<div class="row g-3">
+<div class="row g-4">
   <% @products.limit(6).each do |product| %>
-    <div class="col-md-4">
-      <div class="card h-100">
-        <div class="card-body">
-          <h6><%= link_to product.name, product_path(product) %></h6>
-          <p class="text-muted small mb-2"><%= number_to_currency(product.price, unit: "грн", format: "%n %u") %></p>
-          <%= button_to "В кошик", add_to_cart_path(product), method: :post, class: "btn btn-sm btn-outline-primary" %>
-        </div>
-      </div>
+    <div class="col-sm-6 col-lg-4">
+      <%= render "products/card", product: product %>
     </div>
   <% end %>
 </div>

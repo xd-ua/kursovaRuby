@@ -1,10 +1,77 @@
 /*
- * This is a manifest file that'll be compiled into application.css.
- *
- * With Propshaft, assets are served efficiently without preprocessing steps. You can still include
- * application-wide styles in this file, but keep in mind that CSS precedence will follow the standard
- * cascading order, meaning styles declared later in the document or manifest will override earlier ones,
- * depending on specificity.
- *
- * Consider organizing styles into separate files for maintainability.
+ * Власні стилі магазину. Bootstrap 5 підключається в layout ПЕРЕД цим файлом,
+ * тому правила тут можуть його перевизначати.
  */
+
+:root {
+  --brand: #f59f00;
+  --brand-dark: #d98500;
+}
+
+html, body { height: 100%; }
+
+/* ---------- Навбар ---------- */
+.navbar .brand-mark { color: var(--brand); margin-right: .25rem; }
+.navbar .nav-link.active { color: var(--brand) !important; font-weight: 600; }
+/* button_to "Вийти" має виглядати як nav-link */
+.navbar form.button_to { display: inline; margin: 0; }
+.navbar form.button_to .nav-link {
+  background: none; border: 0; padding: var(--bs-nav-link-padding-y) var(--bs-nav-link-padding-x);
+  color: var(--bs-navbar-color); text-decoration: none;
+}
+.navbar form.button_to .nav-link:hover { color: var(--bs-navbar-hover-color); }
+
+/* ---------- Футер ---------- */
+.site-footer { margin-top: auto; flex-shrink: 0; }
+.footer-link { color: #adb5bd; text-decoration: none; display: inline-block; padding: .1rem 0; }
+.footer-link:hover { color: var(--brand); }
+
+/* ---------- Загальні елементи ---------- */
+h1, .h1 { font-size: 1.75rem; font-weight: 700; }
+.btn-primary { --bs-btn-bg: #1c7ed6; --bs-btn-border-color: #1c7ed6; --bs-btn-hover-bg: #1971c2; --bs-btn-hover-border-color: #1971c2; --bs-btn-active-bg: #1864ab; }
+.card { border-radius: .75rem; border-color: rgba(0,0,0,.08); }
+.card-header { background: #fff; font-weight: 600; }
+form.button_to { display: inline; }
+
+/* ---------- Картки товарів ---------- */
+.product-card { transition: transform .15s ease, box-shadow .15s ease; overflow: hidden; }
+.product-card:hover { transform: translateY(-3px); box-shadow: 0 .6rem 1.2rem rgba(0,0,0,.12) !important; }
+.product-card .product-img { height: 180px; object-fit: cover; width: 100%; }
+.product-card .product-placeholder {
+  height: 180px; display: flex; align-items: center; justify-content: center;
+  background: #e9ecef; color: #868e96;
+}
+.price { font-weight: 700; font-size: 1.1rem; color: #212529; white-space: nowrap; }
+
+/* ---------- Головна ---------- */
+.hero {
+  background: linear-gradient(135deg, #212529 0%, #343a40 60%, #495057 100%);
+  color: #fff; border-radius: 1rem;
+}
+.hero .lead { color: #ced4da; }
+
+/* ---------- Форми авторизації ---------- */
+.auth-card { max-width: 440px; margin: 1rem auto; }
+
+/* ---------- Таблиці ---------- */
+.table > :not(caption) > * > * { vertical-align: middle; }
+
+/* ---------- Відгуки ---------- */
+.stars { color: #fab005; letter-spacing: .1em; white-space: nowrap; }
+
+/* ---------- Каркас сторінки: футер завжди внизу ---------- */
+html { min-height: 100%; }
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+}
+body > main { flex: 1 0 auto; width: 100%; }
+body > nav, body > footer { flex-shrink: 0; }
+
+/* ---------- Футер ---------- */
+.site-footer { margin-top: auto; flex-shrink: 0; }
+.footer-link { color: #adb5bd; text-decoration: none; display: inline-block; padding: .1rem 0; }
+.footer-link:hover { color: #f59f00; }

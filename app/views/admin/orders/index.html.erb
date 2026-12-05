@@ -18,9 +18,9 @@
       <tr>
         <td>#<%= order.id %></td>
         <td><%= order.user.email %></td>
-        <td><%= number_to_currency(order.total_price, unit: "грн", format: "%n %u") %></td>
-        <td><%= order.status %></td>
-        <td><%= order.payment_status %></td>
+        <td><%= money(order.total_price) %></td>
+        <td><%= order_status_badge(order.status) %></td>
+        <td><%= payment_status_badge(order.payment_status) %></td>
         <td><%= l order.created_at, format: :short %></td>
         <td><%= link_to "Деталі", admin_order_path(order), class: "btn btn-sm btn-outline-primary" %></td>
       </tr>

@@ -25,8 +25,6 @@ gem "bcrypt", "~> 3.1.7"
 # ДОДАНО згідно з SRS (Варіант 5): Автентифікація, пагінація та Bootstrap[cite: 2]
 gem "devise"
 gem "kaminari"
-gem "bootstrap", "~> 5.3"
-gem "dartsass-rails"
 
 # Windows does not include zoneinfo files, so bundle the tzinfo-data gem
 gem "tzinfo-data", platforms: %i[ windows jruby ]

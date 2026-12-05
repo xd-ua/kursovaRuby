@@ -1,3 +1,4 @@
+<% content_for :title, "Оформлення замовлення" %>
 <h1 class="mb-4">Оформлення замовлення</h1>
 
 <div class="row">
@@ -55,13 +56,13 @@
         <% @cart.cart_items.includes(:product).each do |item| %>
           <li class="list-group-item d-flex justify-content-between">
             <span><%= item.product.name %> × <%= item.quantity %></span>
-            <strong><%= number_to_currency(item.total_price, unit: "грн", format: "%n %u") %></strong>
+            <strong><%= money(item.total_price) %></strong>
           </li>
         <% end %>
       </ul>
       <div class="card-body">
         <p class="mb-1">Вага: <strong><%= number_with_precision(@cart.total_weight, precision: 1) %> кг</strong></p>
-        <h4>Разом: <%= number_to_currency(@cart.total_price, unit: "грн", format: "%n %u") %></h4>
+        <h4>Разом: <%= money(@cart.total_price) %></h4>
       </div>
     </div>
   </div>

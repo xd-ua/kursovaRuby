@@ -7,8 +7,8 @@
     <p><strong>Отримувач:</strong> <%= @order.customer_name %>, <%= @order.phone %></p>
     <p><strong>Адреса:</strong> <%= @order.address %></p>
     <p><strong>Доставка:</strong> <%= @order.delivery_method_name %></p>
-    <p><strong>Оплата:</strong> <%= @order.payment_method_name %> (<%= @order.payment_status %>)</p>
-    <p><strong>Сума:</strong> <%= number_to_currency(@order.total_price, unit: "грн", format: "%n %u") %></p>
+    <p><strong>Оплата:</strong> <%= @order.payment_method_name %> <%= payment_status_badge(@order.payment_status) %></p>
+    <p><strong>Сума:</strong> <%= money(@order.total_price) %></p>
   </div>
 </div>
 
@@ -33,7 +33,7 @@
   <% @order.order_items.includes(:product).each do |item| %>
     <li class="list-group-item d-flex justify-content-between">
       <span><%= item.product.name %> × <%= item.quantity %></span>
-      <span><%= number_to_currency(item.total_price, unit: "грн", format: "%n %u") %></span>
+      <span><%= money(item.total_price) %></span>
     </li>
   <% end %>
 </ul>

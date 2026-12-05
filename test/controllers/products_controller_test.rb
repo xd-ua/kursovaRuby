@@ -1,18 +1,30 @@
 require "test_helper"
 
 class ProductsControllerTest < ActionDispatch::IntegrationTest
-  test "should get index" do
-    get products_index_url
+  test "каталог відкривається" do
+    get products_url
+    assert_response :success
+    assert_match products(:plaster).name, response.body
+  end
+
+  test "фільтр за категорією" do
+    get products_url(category_id: categories(:glues).id)
+    assert_response :success
+    assert_match products(:glue).name, response.body
+    assert_no_match products(:plaster).name, response.body
+  end
+
+  test "сторінка товару" do
+    get product_url(products(:plaster))
     assert_response :success
   end
 
-  test "should get show" do
-    get products_show_url
+  test "калькулятор рахує кількість мішків" do
+    # 10 м² * 5 мм * 1.5 кг = 75 кг -> 3 мішки по 25 кг
+    get calculator_products_url, params: {
+      product_id: products(:plaster).id, area: 10, layer_thickness: 5
+    }
     assert_response :success
-  end
-
-  test "should get calculator" do
-    get products_calculator_url
-    assert_response :success
+    assert_match "3 шт.", response.body
   end
 end

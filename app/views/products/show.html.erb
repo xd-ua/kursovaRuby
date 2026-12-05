@@ -1,45 +1,68 @@
-<div class="row">
+<% content_for :title, @product.name %>
+<nav aria-label="breadcrumb">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><%= link_to "Каталог", products_path %></li>
+    <% if @product.category %>
+      <li class="breadcrumb-item"><%= link_to @product.category.name, products_path(category_id: @product.category_id) %></li>
+    <% end %>
+    <li class="breadcrumb-item active" aria-current="page"><%= @product.name %></li>
+  </ol>
+</nav>
+
+<div class="row g-4">
   <div class="col-md-5">
     <% if @product.image_url.present? %>
-      <%= image_tag @product.image_url, class: "img-fluid rounded shadow-sm", alt: @product.name %>
+      <%= image_tag @product.image_url, class: "img-fluid rounded shadow-sm w-100", alt: @product.name %>
     <% else %>
-      <div class="bg-light rounded d-flex align-items-center justify-content-center" style="height:300px">
-        <span class="text-muted">Немає зображення</span>
-      </div>
+      <div class="product-placeholder rounded" style="height:300px">Немає зображення</div>
     <% end %>
   </div>
   <div class="col-md-7">
     <h1><%= @product.name %></h1>
     <p class="text-muted"><%= @product.category&.name %></p>
     <p><%= @product.description %></p>
-    <ul class="list-unstyled">
-      <li><strong>Ціна:</strong> <%= number_to_currency(@product.price, unit: "грн", format: "%n %u") %></li>
-      <li><strong>Вага мішка:</strong> <%= @product.weight %> кг</li>
-      <li><strong>Витрата:</strong> <%= @product.consumption %> кг/м²/мм</li>
-      <li><strong>Рейтинг:</strong> <%= @product.average_rating %> / 5 (<%= @product.reviews_count %> відгуків)</li>
-    </ul>
 
-    <%= form_with url: add_to_cart_path(@product), method: :post, local: true, class: "d-flex gap-2 align-items-end mb-4" do %>
+    <div class="card card-body mb-3">
+      <dl class="row mb-0">
+        <dt class="col-sm-4">Ціна</dt>
+        <dd class="col-sm-8"><span class="price"><%= money(@product.price) %></span></dd>
+        <dt class="col-sm-4">Вага мішка</dt>
+        <dd class="col-sm-8"><%= @product.weight %> кг</dd>
+        <dt class="col-sm-4">Витрата</dt>
+        <dd class="col-sm-8"><%= @product.consumption %> кг/м²/мм</dd>
+        <dt class="col-sm-4">Рейтинг</dt>
+        <dd class="col-sm-8 mb-0">
+          <% if @product.reviews_count > 0 %>
+            <%= star_rating(@product.average_rating.round) %> <%= @product.average_rating %> / 5 (<%= @product.reviews_count %>)
+          <% else %>
+            <span class="text-muted">Ще немає оцінок</span>
+          <% end %>
+        </dd>
+      </dl>
+    </div>
+
+    <%= form_with url: add_to_cart_path(@product), method: :post, local: true, class: "d-flex gap-2 align-items-end mb-3" do %>
       <div>
-        <label class="form-label">Кількість</label>
+        <label class="form-label small mb-1" for="quantity">Кількість</label>
         <%= number_field_tag :quantity, 1, min: 1, class: "form-control", style: "width:100px" %>
       </div>
       <%= submit_tag "Додати в кошик", class: "btn btn-primary" %>
     <% end %>
+    <%= link_to "Розрахувати потрібну кількість →", calculator_products_path(product_id: @product.id), class: "small text-decoration-none" %>
   </div>
 </div>
 
 <hr class="my-5">
 
-<h3>Відгуки</h3>
+<h2 class="h4 mb-3">Відгуки</h2>
 
 <% if user_signed_in? %>
   <div class="card card-body mb-4">
-    <h5>Залишити відгук</h5>
+    <h3 class="h6">Залишити відгук</h3>
     <%= form_with model: [@product, @review], local: true do |f| %>
       <div class="mb-3">
         <%= f.label :rating, "Оцінка (1–5)", class: "form-label" %>
-        <%= f.select :rating, (1..5).to_a, {}, class: "form-select", style: "width:100px" %>
+        <%= f.select :rating, (1..5).to_a.reverse, {}, class: "form-select", style: "width:100px" %>
       </div>
       <div class="mb-3">
         <%= f.label :body, "Коментар", class: "form-label" %>
@@ -56,10 +79,10 @@
   <% @reviews.each do |review| %>
     <div class="border-bottom py-3">
       <div class="d-flex justify-content-between">
-        <strong><%= review.user.email %></strong>
-        <span class="text-warning"><%= "★" * review.rating %><%= "☆" * (5 - review.rating) %></span>
+        <strong><%= masked_email(review.user.email) %></strong>
+        <%= star_rating(review.rating) %>
       </div>
-      <p class="mb-1"><%= review.body %></p>
+      <% if review.body.present? %><p class="mb-1"><%= review.body %></p><% end %>
       <small class="text-muted"><%= l review.created_at, format: :short %></small>
     </div>
   <% end %>

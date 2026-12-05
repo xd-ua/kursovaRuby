@@ -1,0 +1,25 @@
+<% content_for :title, "Новий пароль" %>
+<div class="auth-card">
+  <div class="card shadow-sm">
+    <div class="card-body p-4">
+      <h1 class="h3 mb-4 text-center">Новий пароль</h1>
+
+      <%= form_for(resource, as: resource_name, url: password_path(resource_name), html: { method: :put }) do |f| %>
+        <%= render "devise/shared/error_messages", resource: resource %>
+        <%= f.hidden_field :reset_password_token %>
+
+        <div class="mb-3">
+          <%= f.label :password, "Новий пароль", class: "form-label" %>
+          <%= f.password_field :password, autofocus: true, autocomplete: "new-password", class: "form-control", required: true %>
+        </div>
+
+        <div class="mb-3">
+          <%= f.label :password_confirmation, "Підтвердження пароля", class: "form-label" %>
+          <%= f.password_field :password_confirmation, autocomplete: "new-password", class: "form-control", required: true %>
+        </div>
+
+        <%= f.submit "Змінити пароль", class: "btn btn-primary w-100" %>
+      <% end %>
+    </div>
+  </div>
+</div>
