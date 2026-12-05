@@ -2,9 +2,9 @@ default: &default
   adapter: postgresql
   encoding: unicode
   pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+  host: <%= ENV.fetch("DB_HOST", "localhost") %>
   username: <%= ENV.fetch("DB_USERNAME", "vitalyy") %>
   password: <%= ENV.fetch("DB_PASSWORD", "password") %>
-  host: <%= ENV.fetch("DB_HOST", "localhost") %>
 
 development:
   <<: *default
@@ -14,8 +14,9 @@ test:
   <<: *default
   database: laba6_test
 
+# На хостингу база передається одним рядком у змінній DATABASE_URL
 production:
-  <<: *default
-  database: laba6_production
-  username: laba6
-  password: <%= ENV["LABA6_DATABASE_PASSWORD"] %>
+  adapter: postgresql
+  encoding: unicode
+  pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+  url: <%= ENV["DATABASE_URL"] %>

@@ -41,5 +41,4 @@ class ProductsControllerTest < ActionDispatch::IntegrationTest
     assert_operator response.body.index(products(:glue).name), :<,
                     response.body.index(products(:plaster).name)
   end
-  
 end
