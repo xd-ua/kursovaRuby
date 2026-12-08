@@ -33,8 +33,12 @@ class Admin::ProductsController < Admin::BaseController
   end
 
   def destroy
-    @product.destroy
-    redirect_to admin_products_path, notice: "Товар видалено"
+    if @product.destroy
+      redirect_to admin_products_path, notice: "Товар видалено"
+    else
+      redirect_to admin_products_path,
+                  alert: "Неможливо видалити товар: він є в оформлених замовленнях"
+    end
   end
 
   private
@@ -44,6 +48,6 @@ class Admin::ProductsController < Admin::BaseController
   end
 
   def product_params
-    params.require(:product).permit(:name, :description, :price, :weight, :consumption, :category_id, :image_url, :image)
+    params.require(:product).permit(:name, :description, :price, :weight, :consumption, :category_id, :image_url)
   end
 end

@@ -33,8 +33,12 @@ class Admin::CategoriesController < Admin::BaseController
   end
 
   def destroy
-    @category.destroy
-    redirect_to admin_categories_path, notice: "Категорію видалено"
+    if @category.destroy
+      redirect_to admin_categories_path, notice: "Категорію видалено"
+    else
+      redirect_to admin_categories_path,
+                  alert: "Неможливо видалити категорію: у ній є товари"
+    end
   end
 
   private
